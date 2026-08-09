@@ -4,11 +4,21 @@
 #include <dt-bindings/zmk/outputs.h>
 
 / {
+    behaviors {
+        ht_sleep: hold_tap_sleep {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <3000>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
         combo_studio_unlock {
             timeout-ms = <50>;
-            key-positions = <0 3>;
+            key-positions = <0 1 2 3>;
             bindings = <&studio_unlock>;
         };
     };
@@ -18,7 +28,7 @@
 
         default_layer {
             bindings = <
-                &kp F1     &kp F2     &kp F3     &kp F4
+                &ht_sleep C_SLEEP LG(H)    &kp LC(LS(O))    &kp ENTER    &kp LC(LS(D))
             >;
         };
     };
