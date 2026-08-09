@@ -1,18 +1,31 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+#include "zvibepad-layouts.dtsi"
+
 / {
     chosen {
         zmk,kscan = &default_kscan;
+        zmk,physical-layout = &physical_layout0;
     };
- 
+
+    default_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        columns = <4>;
+        rows = <1>;
+        map = <RC(0,0) RC(0,1) RC(0,2) RC(0,3)>;
+    };
+
     default_kscan: kscan {
         compatible = "zmk,kscan-gpio-direct";
         label = "default_kscan";
- 
+
         input-gpios =
             <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>,
             <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>,
             <&xiao_d 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>,
             <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
     };
- 
+};
 
+&physical_layout0 {
+    transform = <&default_transform>;
 };
