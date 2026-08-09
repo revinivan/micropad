@@ -1,0 +1,6 @@
+if SHIELD_VIBEPAD
+ 
+config ZMK_KEYBOARD_NAME
+    default "zvibepad"
+ 
+endif
