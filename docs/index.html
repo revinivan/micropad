@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MicroPad - A DIY AI Vibe-Coding Keypad</title>
+  <meta name="description" content="Build story: an open-source, hand-wired macro pad running ZMK on a wireless Seeed Studio XIAO BLE - a fraction of the cost of OpenAI's $230 Codex Micro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="wrap">
+      <span class="kicker">Build Log · Draft for Make: pitch</span>
+      <a href="https://github.com/revinivan/micropad" target="_blank" rel="noopener">View the repo →</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">DIY Electronics · AI Coding Tools</div>
+      <h1>MicroPad - A DIY AI Vibe-Coding Keypad</h1>
+      <p class="dek">
+        OpenAI sells a dedicated macropad for talking to Codex for $230. Here's the one I
+        built myself for ~$18 - Redragon low-profile switches, open-source ZMK firmware, and a wireless
+        Seeed Studio XIAO BLE controller, fully open and rebuildable.
+      </p>
+      <div class="byline">
+        <span>By <a href="mailto:ivan@revins.org">Ivan Revin</a></span>
+        <span class="dot">·</span>
+        <span>[Draft - add publish date]</span>
+        <span class="dot">·</span>
+        <span>~[X] min read</span>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><div class="n">4 keys</div><div class="l">Low-profile MX switches</div></div>
+      <div class="stat"><div class="n">XIAO BLE</div><div class="l">nRF52840, wireless</div></div>
+      <div class="stat"><div class="n">ZMK</div><div class="l">Open-source firmware</div></div>
+      <div class="stat"><div class="n">~$18</div><div class="l">vs. $230 Codex Micro</div></div>
+    </div>
+
+    <figure>
+      <img src="images/micropad-assembled.jpg" alt="The finished MicroPad, a four-key macro pad with an elongated case, three gray keycaps and one yellow keycap, sitting on a cutting mat" />
+      <figcaption>The finished MicroPad - four keys, one standout yellow cap, and the extended mic holder on the right.</figcaption>
+    </figure>
+  </div>
+
+  <article class="wrap">
+
+    <h2>The $230 Problem</h2>
+    <p>
+      Earlier this year, OpenAI partnered with keyboard maker Work Louder to ship the
+      <a href="https://aftermath.site/openai-codex-micro-macropad/" target="_blank" rel="noopener">Codex Micro</a>
+      - an $230 dedicated macropad with 11 keys, a knob, and a joystick, built specifically
+      for talking to ChatGPT and Codex. It didn't land well with the keyboard-building
+      community: one review from a professional keyboard builder called it overpriced and
+      aesthetically inconsistent, arguing a $65 off-the-shelf Keychron macropad does the same
+      job for a fraction of the price - that the Codex Micro is a gimmick for people who don't
+      want to customize their own gear.
+    </p>
+    <p>
+      Ulanzi's own
+      <a href="https://www.ulanzi.com/blogs/knowledges/macro-pad-vs-ai-voice-keypad" target="_blank" rel="noopener">comparison of macro pads and AI voice keypads</a>
+      frames a related tradeoff: fixed-shortcut macro pads are fast and predictable, while a
+      voice-driven keypad like their AU05 - a push-to-talk mic paired with remappable keys -
+      is better suited to dictating prompts and steering an AI session. Their conclusion is
+      that the ideal setup is often a hybrid of both - which MicroPad can lean into without
+      any extra hardware, since a wireless mic (or any headset plugged into the PC) already
+      handles dictation - a key just needs to be bound to whatever hotkey that setup listens
+      for.
+    </p>
+    <p>
+      MicroPad is my attempt at what the Codex Micro is going for, minus the markup:
+      hand-wired low-profile switches, open-source ZMK firmware, and a Seeed Studio XIAO BLE controller - wireless
+      over Bluetooth, for a fraction of the price, and unlike either commercial option, fully
+      open to rebuild and rewire. More than that, it was a chance to build something that
+      works like a real product rather than another one-off prototype - a small, finished
+      thing I actually reach for, not just a proof of concept that proves the concept and
+      then sits in a drawer.
+    </p>
+
+    <blockquote>
+      "OpenAI sells an AI coding macropad for $230. Here's the one I built myself for ~$18."
+    </blockquote>
+
+    <hr class="div" />
+
+    <h2>Built on Vibe Pad</h2>
+    <p>
+      MicroPad started from
+      <a href="https://www.instructables.com/Vibe-Pad/" target="_blank" rel="noopener">Vibe Pad</a>,
+      an open-source macro pad design published on Instructables, and was adapted from there
+      with Redragon SMD RGB MX Low Profile switches, a Seeed Studio XIAO BLE controller for
+      wireless operation, and a custom ZMK keymap. That keymap isn't locked in, either -
+      <a href="https://zmk.studio/" target="_blank" rel="noopener">ZMK Studio</a> lets you
+      remap it live over USB, no reflashing required.
+    </p>
+    <p>
+      Three things changed from the original design. The 3D model got adapted to fit the
+      Redragon switches specifically - a different cutout than the stock design. The mic
+      holder got made longer, so it actually clears and holds the wireless mic instead of a
+      shorter one it wasn't sized for. And the
+      <a href="https://github.com/revinivan/micropad/tree/main/boards/shields/vibepad" target="_blank" rel="noopener">firmware</a>
+      moved to a ZMK-based setup, for the reasons in the next section.
+    </p>
+
+    <h2>What's Inside</h2>
+    <p>
+      Parts, roles, and what they actually cost, source by source:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>Role</th><th>Qty</th><th>Source</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Seeed Studio XIAO nRF52840</td><td>Controller - nRF52840, Bluetooth LE, runs ZMK</td><td>1</td><td><a href="https://www.seeedstudio.com/" target="_blank" rel="noopener">Seeed Studio</a></td><td>$7.77 (1 of a $23.31/3-pack)</td></tr>
+        <tr><td>Redragon SMD RGB MX Low Profile switches (brown)</td><td>Input - low-profile, tactile</td><td>4</td><td><a href="https://www.aliexpress.us/item/3256805632380012.html?gatewayAdapt=glo2usa" target="_blank" rel="noopener">AliExpress</a></td><td>$0.76 (4 of a $5.67/30-pack)</td></tr>
+        <tr><td>Keycaps</td><td>Input - pulled from my own keycap collection</td><td>4</td><td>My collection</td><td>$0</td></tr>
+        <tr><td>3.7V LiPo battery (WLY502040, 400mAh)</td><td>Power - powers MicroPad over BLE</td><td>1</td><td><a href="https://www.aliexpress.us/item/2251832517689995.html?gatewayAdapt=ara2usa4itemAdapt" target="_blank" rel="noopener">AliExpress</a></td><td>$8.89</td></tr>
+        <tr><td>Enclosure</td><td>Housing - 3D printed in PLA on my own printer, <a href="stl/zmk-micropad.stl">STL below</a></td><td>1</td><td>Printed on my own printer</td><td>&lt; $1 (filament only)</td></tr>
+        <tr><td>Wiring</td><td>Assembly - hand-wired, no PCB, wire I salvaged from an old USB cable</td><td>reused</td><td>Salvaged / e-waste</td><td>$0</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="4"><strong>Total</strong></td><td><strong>~$18</strong></td></tr>
+      </tfoot>
+    </table>
+    <p class="table-footnote">
+      (Rounding the sub-$1 filament cost up - the exact total is somewhere between $17.42 and $18.42.)
+    </p>
+    <p>
+      Because the pad only has four keys, the firmware wires each switch straight to its own
+      GPIO pin - a <code>kscan-gpio-direct</code> setup - rather than building a row/column
+      matrix with diodes. Fewer parts, simpler wiring, one less thing to get wrong on a first
+      build. There's no custom PCB either: it's hand-wired, and the wire itself came from a
+      dead USB cable.
+    </p>
+    <p>
+      The switch choice isn't locked in, either - since everything is hand-wired rather than
+      built around hot-swap sockets, any low-profile switch works, as long as your keycaps and
+      plate cutout match its stem. This build uses Redragon's, but
+      <a href="https://www.aliexpress.us/item/3256804880311789.html?gatewayAdapt=glo2usa" target="_blank" rel="noopener">Kailh Choc V2 Low Profile switches</a>
+      are another widely available option - linear, tactile, or clicky, in blue, red, or brown.
+    </p>
+    <p>
+      Don't have the exact switches on hand? Any low-profile switch that matches your keycaps
+      and plate cutout will do -
+      <a href="https://www.aliexpress.us/item/3256804880311789.html?gatewayAdapt=glo2usa" target="_blank" rel="noopener">Kailh Choc V2 Low Profile switches</a>
+      run about $0.89 each ($8.88 for a 10-pack), so roughly $3.55 for the four this build needs.
+      The XIAO nRF52840 follows the same buy-in-bulk logic: it came in a 3-pack, and only one
+      board went into MicroPad - the other two are earmarked for future projects, not sitting
+      idle. The keycaps came free too, pulled from an existing collection - if you're starting
+      from scratch, they're one more part you can 3D print instead of buying: MakerWorld has
+      <a href="https://makerworld.com/en/models/2803739-cherry-mx-compatible-custom-keycap?from=search#profileId-3119423" target="_blank" rel="noopener">Cherry MX-compatible custom keycaps</a>
+      as a starting point - the model itself ships blank, but it's built to be customized, so
+      you can add your own labels per key. Handy for naming the vibe-coding shortcuts once
+      those are locked in. The BOM above prices the battery the original Instructables Vibe
+      Pad spec calls for - a WLY502040 3.7V 400mAh 1S LiPo - but what actually went into
+      MicroPad was a salvaged 3.7V LiPo I already had sitting in a parts bin, at no extra
+      cost.
+    </p>
+
+    <h3>The Case</h3>
+    <p>
+      The enclosure is 3D printed - drag to rotate, scroll to zoom:
+    </p>
+    <div class="stl-viewer" id="stl-viewer">
+      <div class="stl-canvas-wrap"></div>
+      <div class="stl-status">Loading 3D model…</div>
+    </div>
+    <div class="stl-actions">
+      <span class="stl-hint">Drag to rotate · scroll to zoom</span>
+      <a href="stl/zmk-micropad.stl" download>Download STL →</a>
+    </div>
+
+    <h3>Why ZMK, Not a Raw Arduino Sketch</h3>
+    <p>
+      The XIAO BLE is Arduino-compatible, so the obvious first move would've been to write a
+      sketch: read the switches, debounce them, send a USB HID report. That gets a wired
+      macro pad working in an afternoon - but wireless BLE HID, battery reporting, keymap
+      layers, combos, and hold-tap behaviors are a lot to build from scratch.
+      <a href="https://zmk.dev" target="_blank" rel="noopener">ZMK</a> is a full-fledged
+      keyboard firmware rather than a starting point - all of that is already built in. It's
+      built on Zephyr RTOS with BLE as a first-class feature and a devicetree-based config,
+      which is what let this board go wireless without writing any of that by hand.
+    </p>
+    <p>
+      The whole firmware build runs through GitHub Actions: push a commit, and the workflow
+      in <code>.github/workflows/build.yml</code> cross-compiles a ready-to-flash
+      <code>.uf2</code> using the board/shield combination defined in <code>build.yaml</code>
+      - no local toolchain needed.
+    </p>
+    <pre><code># build.yaml
+include:
+  - board: seeeduino_xiao_ble
+    shield: zvibepad
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y</code></pre>
+
+    <figure>
+      <img src="images/zmk-studio.png" alt="ZMK Studio interface showing the zvibepad layout, layer 0, with four keys labeled Sleep, PgUp, PgDn, and Ret" />
+      <figcaption>The zvibepad layout open in ZMK Studio.</figcaption>
+    </figure>
+
+    <h2>Wiring</h2>
+    <p>
+      Every switch gets its own dedicated pin on the XIAO BLE, wired straight to it, with all
+      four sharing a single ground return. For reference, here's the full XIAO nRF52840
+      pinout:
+    </p>
+    <figure>
+      <img src="images/xiao-ble-pinout.png" alt="Seeed Studio XIAO nRF52840 pinout diagram, showing pin names, GPIO numbers, and peripheral functions on both edges of the board" />
+      <figcaption>
+        Official pinout diagram from
+        <a href="https://wiki.seeedstudio.com/XIAO_BLE/" target="_blank" rel="noopener">Seeed Studio's XIAO nRF52840 wiki</a>
+        - the controller's full spec sheet.
+      </figcaption>
+    </figure>
+
+    <div class="schematic">
+      <svg viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring schematic: four switches, each wired from a dedicated XIAO BLE GPIO pin to a shared ground rail">
+        <rect class="stroke" x="20" y="30" width="140" height="300" rx="12" fill="none" stroke-width="2" />
+        <text x="90" y="58" text-anchor="middle" font-size="15" font-weight="600">XIAO BLE</text>
+        <text x="90" y="76" text-anchor="middle" font-size="11" class="muted">nRF52840</text>
+
+        <!-- Row 1: D5 / SW1 / Hide · Sleep -->
+        <line class="stroke" x1="160" y1="110" x2="205" y2="110" stroke-width="2" />
+        <text x="182" y="100" text-anchor="middle" font-size="11" class="accent">D5</text>
+        <rect class="stroke" x="205" y="98" width="50" height="24" rx="4" fill="none" stroke-width="2" />
+        <text x="230" y="114" text-anchor="middle" font-size="11">SW1</text>
+        <line class="stroke" x1="255" y1="110" x2="300" y2="110" stroke-width="2" />
+        <circle cx="300" cy="110" r="2.5" />
+        <text x="312" y="114" font-size="12" class="muted">Hide / Sleep</text>
+
+        <!-- Row 2: D4 / SW2 / Ctrl+Shift+O -->
+        <line class="stroke" x1="160" y1="170" x2="205" y2="170" stroke-width="2" />
+        <text x="182" y="160" text-anchor="middle" font-size="11" class="accent">D4</text>
+        <rect class="stroke" x="205" y="158" width="50" height="24" rx="4" fill="none" stroke-width="2" />
+        <text x="230" y="174" text-anchor="middle" font-size="11">SW2</text>
+        <line class="stroke" x1="255" y1="170" x2="300" y2="170" stroke-width="2" />
+        <circle cx="300" cy="170" r="2.5" />
+        <text x="312" y="174" font-size="12" class="muted">⌃⇧O</text>
+
+        <!-- Row 3: D3 / SW3 / Enter -->
+        <line class="stroke" x1="160" y1="230" x2="205" y2="230" stroke-width="2" />
+        <text x="182" y="220" text-anchor="middle" font-size="11" class="accent">D3</text>
+        <rect class="stroke" x="205" y="218" width="50" height="24" rx="4" fill="none" stroke-width="2" />
+        <text x="230" y="234" text-anchor="middle" font-size="11">SW3</text>
+        <line class="stroke" x1="255" y1="230" x2="300" y2="230" stroke-width="2" />
+        <circle cx="300" cy="230" r="2.5" />
+        <text x="312" y="234" font-size="12" class="muted">Enter</text>
+
+        <!-- Row 4: D2 / SW4 / Ctrl+Shift+D -->
+        <line class="stroke" x1="160" y1="290" x2="205" y2="290" stroke-width="2" />
+        <text x="182" y="280" text-anchor="middle" font-size="11" class="accent">D2</text>
+        <rect class="stroke" x="205" y="278" width="50" height="24" rx="4" fill="none" stroke-width="2" />
+        <text x="230" y="294" text-anchor="middle" font-size="11">SW4</text>
+        <line class="stroke" x1="255" y1="290" x2="300" y2="290" stroke-width="2" />
+        <circle cx="300" cy="290" r="2.5" />
+        <text x="312" y="294" font-size="12" class="muted">⌃⇧D</text>
+
+        <!-- Shared ground bus -->
+        <line class="stroke stroke-soft" x1="300" y1="110" x2="300" y2="345" stroke-width="2" />
+        <line class="stroke stroke-soft" x1="90" y1="330" x2="90" y2="345" stroke-width="2" />
+        <line class="stroke stroke-soft" x1="90" y1="345" x2="300" y2="345" stroke-width="2" />
+        <circle cx="90" cy="330" r="3" />
+        <text x="195" y="362" text-anchor="middle" font-size="11" class="muted">shared GND return</text>
+      </svg>
+    </div>
+    <p>
+      Each pin is configured active-low with an internal pull-up: idle, it reads HIGH; press
+      the switch and it pulls straight to LOW. No external resistors, no shared lines - just
+      four independent circuits and one common ground.
+    </p>
+
+    <h3>Why No Diodes?</h3>
+    <p>
+      Bigger keyboards wire switches into a row/column matrix so a handful of GPIO pins can
+      cover far more keys than they'd otherwise support - an 8-pin controller can scan an
+      8×8 grid of 64 keys instead of just 8. The catch is that sharing rows and columns means
+      current can backfeed through a key that isn't actually pressed when two or more others
+      are held at once, misreading a "ghost" key press. A diode on every switch is what
+      blocks that backfeed and keeps the scan honest.
+    </p>
+    <p>
+      MicroPad doesn't need any of that. Four keys, four spare GPIO pins on the XIAO BLE -
+      there's no reason to share lines at all. That's what
+      <code>kscan-gpio-direct</code> in the firmware means: no matrix, no scanning, no shared
+      lines for current to backfeed through, so ghosting can't happen in the first place.
+      No diodes, no matrix, one less part to source and one less thing to get wrong on a
+      first build.
+    </p>
+    <p>
+      That's the whole story for matrix diodes, but it's a fair follow-up question to ask
+      whether the GPIO pins themselves need protecting - they don't, and not because anything
+      was added for this build. Every modern microcontroller, the nRF52840 included, has
+      ESD/clamp protection diodes built into the silicon on each pin as standard practice, long
+      before it ships. On top of that, this circuit never stresses the pin anyway: with the
+      internal pull-up enabled, pressing a switch just shorts the pin straight to GND - exactly
+      the 0V–VDD range it's designed for, not an external voltage that needs clamping.
+    </p>
+
+    <h3>Four Commits in Under an Hour</h3>
+    <p>
+      First time I flash it, nothing worked right - every key acted like it was pressed all
+      the time, all at once. The overlay had all four pins set to
+      <code>GPIO_ACTIVE_HIGH</code>. That setting means the pin goes high when you press the
+      switch. But I already turn on the internal pull-up, so the pin is high the whole time
+      anyway, even with nothing pressed. It only goes low when the switch really closes to
+      ground. So the setting was backwards. One commit, "Switch polarity," changed every
+      <code>GPIO_ACTIVE_HIGH</code> to <code>GPIO_ACTIVE_LOW</code>, and the pad finally
+      started responding for real.
+    </p>
+    <p>
+      Then came the next problem: I press the first key and it sends whatever the last key
+      is supposed to send. Same wrong order for the others. The devicetree lists the pins in
+      one order - D2, D3, D4, D5 - but that does not mean it's the same order I actually
+      wired the switches in. So I had to do the boring kind of debugging: change the pin
+      order, reflash, press each key, see what happens. Wrong - change it back. Still wrong -
+      change it again. The commit log is basically my debug log: "revese keys" (yes, I
+      misspelled it), "Reverse keys back," "reverse one more time," all inside less than an
+      hour, same night, until the fourth try - D5, D4, D3, D2 - finally matched how I really
+      wired it. That's still the order running today.
+    </p>
+
+    <figure>
+      <img src="images/micropad-parts.jpg" alt="All MicroPad parts laid out before assembly: wires, the XIAO BLE board, four switches, four keycaps, the 3D-printed plate and case, and the LiPo battery" />
+      <figcaption>Everything laid out before assembly - wires, XIAO BLE, switches, keycaps, plate, case, and battery.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/micropad-wiring.jpg" alt="Four switches mounted in the 3D-printed plate, each with an individual wire, plus a shared ground wire soldered across all four" />
+      <figcaption>Switches soldered into the plate - one signal wire each, plus the shared ground bus running across the top.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/micropad-wiring-controller.jpg" alt="The XIAO BLE controller wired to the four switches in the case, with color-coded wires running from each switch to the board" />
+      <figcaption>The XIAO BLE wired to all four switches, seated in the case.</figcaption>
+    </figure>
+
+    <hr class="div" />
+
+    <h2>The Keymap</h2>
+    <p>
+      The current firmware ships four general-purpose bindings:
+    </p>
+
+    <div class="keys">
+      <div class="key">
+        <div class="idx">Key 1</div>
+        <div class="tap">Hide app</div>
+        <div class="hold">Hold 3s → Sleep display</div>
+      </div>
+      <div class="key">
+        <div class="idx">Key 2</div>
+        <div class="tap">⌃⇧O</div>
+        <div class="hold">Start a fresh AI conversation</div>
+      </div>
+      <div class="key">
+        <div class="idx">Key 3</div>
+        <div class="tap">Enter</div>
+        <div class="hold">-</div>
+      </div>
+      <div class="key">
+        <div class="idx">Key 4</div>
+        <div class="tap">⌃⇧D</div>
+        <div class="hold fill">[what do you use this for?]</div>
+      </div>
+    </div>
+
+    <p>
+      The first key does double duty using a ZMK <em>hold-tap</em> behavior: tap it and it
+      sends <code>GUI+H</code> (hide the active app on macOS); hold it for three seconds and
+      it sends the consumer "sleep" keycode instead, putting the display to sleep. The
+      three-second hold is deliberate - long enough that you won't sleep your display by
+      accident while reaching for "hide."
+    </p>
+    <pre><code>ht_sleep: hold_tap_sleep {
+    compatible = "zmk,behavior-hold-tap";
+    #binding-cells = &lt;2&gt;;
+    tapping-term-ms = &lt;3000&gt;;
+    flavor = "tap-preferred";
+    bindings = &lt;&amp;kp&gt;, &lt;&amp;kp&gt;;
+};</code></pre>
+    <p>
+      <code>Ctrl+Shift+O</code> starts a fresh AI conversation - one key instead of digging
+      through a menu or retyping a shortcut every time a context window fills up.
+    </p>
+    <h2>A Four-Finger Combo for Live Remapping</h2>
+    <p>
+      Pressing all four keys at once triggers a ZMK <em>combo</em> that runs
+      <code>&amp;studio_unlock</code> - the handshake ZMK Studio uses to unlock the board for
+      live keymap editing over USB, without reflashing firmware.
+    </p>
+    <pre><code>combo_studio_unlock {
+    timeout-ms = &lt;50&gt;;
+    key-positions = &lt;0 1 2 3&gt;;
+    bindings = &lt;&amp;studio_unlock&gt;;
+};</code></pre>
+    <p>
+      On a full-size keyboard you'd probably assign this to a dedicated key out of the way of
+      normal typing. On a four-key pad, there's no "out of the way" - so pressing everything
+      at once became the unlock gesture, since it's not something you'd ever do by accident
+      while actually using the pad.
+    </p>
+
+    <hr class="div" />
+
+    <h2>Flashing It</h2>
+    <ol>
+      <li>Grab the latest <code>zmk.uf2</code> from the <a href="https://github.com/revinivan/micropad/actions" target="_blank" rel="noopener">GitHub Actions build artifacts</a>.</li>
+      <li>Double-tap the reset button on the XIAO BLE to drop it into bootloader mode - it shows up as a USB drive named <code>XIAO-SENSE</code>.</li>
+      <li>Drag the <code>.uf2</code> file onto that drive. The board reboots automatically running the new firmware.</li>
+      <li>Pair it over Bluetooth like any other wireless keyboard.</li>
+    </ol>
+
+    <h2>What's Next</h2>
+
+    <h2>Try It Yourself</h2>
+    <p>
+      Everything - the shield definition, the keymap, and the GitHub Actions build pipeline -
+      is open source, and it started from an open design itself. Fork the repo, swap in your
+      own <code>zvibepad.keymap</code>, and push: GitHub Actions builds you a fresh
+      <code>.uf2</code> automatically.
+    </p>
+    <p>
+      <a href="https://github.com/revinivan/micropad" target="_blank" rel="noopener">github.com/revinivan/micropad →</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.instructables.com/Vibe-Pad/" target="_blank" rel="noopener">Original Vibe Pad on Instructables →</a>
+    </p>
+
+    <hr class="div" />
+
+    <h2>About the Builder</h2>
+    <p><strong>Ivan Revin</strong> - <a href="mailto:ivan@revins.org">ivan@revins.org</a></p>
+    <p>
+      I'm 19, a senior in high school. I like gaming, 3D design, and just figuring out how
+      stuff works — I take things apart a lot, real ones and code too. MicroPad was my
+      chance to build something that actually feels finished, not just another prototype
+      sitting around.
+    </p>
+
+  </article>
+
+  <footer>
+    <div class="wrap">
+      <p>Draft build story for a Make: submission. Not yet published.</p>
+      <p><a href="https://github.com/revinivan/micropad">Source on GitHub</a> · Built with <a href="https://zmk.dev" target="_blank" rel="noopener">ZMK</a> · Based on <a href="https://www.instructables.com/Vibe-Pad/" target="_blank" rel="noopener">Vibe Pad</a></p>
+    </div>
+  </footer>
+
+  <!-- Vendored locally (docs/vendor/three) instead of a CDN + import map: -->
+  <!-- more robust against ad blockers / privacy extensions that flag jsdelivr, -->
+  <!-- and against browsers/environments with limited import-map support. -->
+  <script src="vendor/three/three.min.js"></script>
+  <script src="vendor/three/STLLoader.js"></script>
+  <script src="vendor/three/OrbitControls.js"></script>
+  <script>
+    function initSTLViewer(containerId, url) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const canvasWrap = container.querySelector(".stl-canvas-wrap");
+      const status = container.querySelector(".stl-status");
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        canvasWrap.clientWidth / canvasWrap.clientHeight,
+        0.1,
+        10000
+      );
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvasWrap.clientWidth, canvasWrap.clientHeight);
+      canvasWrap.appendChild(renderer.domElement);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 2.2;
+
+      scene.add(new THREE.HemisphereLight(0xfff3e2, 0x161310, 1.2));
+      const key = new THREE.DirectionalLight(0xffffff, 1.7);
+      key.position.set(1, 1.4, 1);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.4);
+      fill.position.set(-1, -0.5, -1);
+      scene.add(fill);
+
+      const rootStyles = getComputedStyle(document.documentElement);
+      const cssVar = (name, fallback) => rootStyles.getPropertyValue(name).trim() || fallback;
+      const accentColor = new THREE.Color(cssVar("--accent", "#b5502f"));
+
+      new THREE.STLLoader().load(
+        url,
+        (geometry) => {
+          geometry.computeVertexNormals();
+          geometry.center();
+
+          const material = new THREE.MeshStandardMaterial({
+            color: 0xe6ddc9,
+            roughness: 0.6,
+            metalness: 0.04,
+            flatShading: true,
+          });
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.rotation.x = -Math.PI / 2; // most slicer STLs are Z-up
+          scene.add(mesh);
+
+          // Edge lines pick out individual facets for definition against the plastic-like material.
+          const edges = new THREE.EdgesGeometry(geometry, 25);
+          const edgeLines = new THREE.LineSegments(
+            edges,
+            new THREE.LineBasicMaterial({ color: 0x2b241c, transparent: true, opacity: 0.5 })
+          );
+          mesh.add(edgeLines);
+
+          const box = new THREE.Box3().setFromObject(mesh);
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const fitDist = maxDim / (2 * Math.tan((Math.PI * camera.fov) / 360));
+
+          // Guiding-line grid under the model for scale and orientation reference.
+          const grid = new THREE.GridHelper(maxDim * 2.4, 12, accentColor, 0x5c5142);
+          grid.position.y = box.min.y - maxDim * 0.01;
+          grid.material.transparent = true;
+          grid.material.opacity = 0.6;
+          scene.add(grid);
+
+          camera.position.set(fitDist * 0.9, fitDist * 0.7, fitDist * 1.15);
+          camera.near = maxDim / 100;
+          camera.far = maxDim * 100;
+          camera.updateProjectionMatrix();
+          controls.target.set(0, 0, 0);
+          controls.update();
+
+          status.hidden = true;
+        },
+        undefined,
+        () => {
+          status.textContent = "Couldn't load the 3D model - check the STL path.";
+        }
+      );
+
+      new ResizeObserver(() => {
+        const w = canvasWrap.clientWidth;
+        const h = canvasWrap.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }).observe(canvasWrap);
+
+      (function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      })();
+    }
+
+    initSTLViewer("stl-viewer", "stl/zmk-micropad.stl");
+  </script>
+
+</body>
+</html>
