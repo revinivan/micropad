@@ -6,8 +6,8 @@ Built from the open-source
 [Vibe Pad](https://www.instructables.com/Vibe-Pad/) design on Instructables.
 
 - Firmware/shield: [`boards/shields/vibepad`](boards/shields/vibepad)
-- CI build: [`.github/workflows/build.yml`](.github/workflows/build.yml) — every push produces a flashable `.uf2` via GitHub Actions
-- Build story (draft): [docs/](docs/index.html) — published via GitHub Pages
+- CI build: [`.github/workflows/build.yml`](.github/workflows/build.yml) - every push produces a flashable `.uf2` via GitHub Actions
+- Build story (draft): [docs/](docs/index.html) - published via GitHub Pages
 
 ## Flashing
 
